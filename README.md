@@ -24,7 +24,7 @@ WiseMon is built using modern web technologies:
 
 - **Database**: MongoDB
 
-Browser Extension: Manifest V3, JavaScript, HTML, CSS
+- **Browser Extension**: Manifest V3, JavaScript, HTML, CSS
 
 ## 📦 Installation
 
