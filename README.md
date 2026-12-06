@@ -2,7 +2,7 @@
 
 **WiseMon** is a comprehensive web application designed to assist users in managing their finances effectively. It offers personalized financial guidance and an intuitive expense tracking system, empowering users to make informed financial decisions and maintain control over their spending habits.
 
-## 🚀 Features
+## Features
 
 - **Personalized Financial Guidance**: Receive tailored advice based on your financial goals and spending patterns.
 - **Expense Tracking**: Monitor your daily, weekly, and monthly expenses with detailed categorization.
@@ -14,7 +14,7 @@
 
 Experience WiseMon firsthand by visiting our live demo: [wise-mon.vercel.app](https://wise-mon.vercel.app)
 
-# 🛠️ Tech Stack
+# Tech Stack
 
 WiseMon is built using modern web technologies:
 
@@ -26,7 +26,7 @@ WiseMon is built using modern web technologies:
 
 - **Browser Extension**: Manifest V3, JavaScript, HTML, CSS
 
-## 📦 Installation
+## Installation
 
 To run WiseMon locally, follow these steps:
 
@@ -81,7 +81,7 @@ The application should now be running locally.
 4. **Track Expenses**: Add and categorize your expenses regularly.
 5. **Monitor Budgets**: Set budgets for different categories and monitor your spending.
 
-## 📜 Contributing
+## Contributing
 
 We welcome contributions to enhance WiseMon. To contribute:
 
