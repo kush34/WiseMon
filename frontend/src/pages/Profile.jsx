@@ -1,7 +1,9 @@
-import React, { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import BackBtn from '../components/BackBtn'
 import axios from 'axios';
+import { useNavigate } from 'react-router-dom';
 const Profile = () => {
+  const navigate = useNavigate();
   const [user,setUser] = useState();
   const [salary,setSalary] = useState();
   const userInfo = async ()=>{
@@ -9,12 +11,11 @@ const Profile = () => {
     if(!token){
         navigate('/')
     }
-    axios.get(`${import.meta.env.VITE_URL}/user/userInfo`, 
+    axios.get(`${import.meta.env.VITE_URL}/user/userInfo`,
       {headers: {
       Authorization: `Bearer ${token}`,
       }})
     .then((res)=>{
-      console.log(res);
       setUser(res.data)
       setSalary(res.data.salary)
     })
@@ -26,7 +27,7 @@ const Profile = () => {
         }
         axios.post(`${import.meta.env.VITE_URL}/user/updateUserInfo`,{
           newSalary:salary
-        }, 
+        },
           {headers: {
           Authorization: `Bearer ${token}`,
           }})
@@ -36,7 +37,7 @@ const Profile = () => {
     userInfo();
   },[])
   return (
-    <div>
+    <div className='bg-background text-foreground min-h-screen'>
         <div className='text-2xl font-medium p-5'>
           Profile Page
         </div>
@@ -46,16 +47,16 @@ const Profile = () => {
           </div>
           <div className="user-info flex flex-col justify-center items-center">
             <div className="profileImg">
-              <img className='rounded-full w-20 h-20' src="https://placehold.co/400x400" alt="" />
+              <img className='rounded-full w-20 h-20' src="https://placehold.co/400x400" alt="User avatar" />
             </div>
             <div className="userName">
-              <input value={user?.name || "user"} type="text" className='bg-zinc-200 outline-none rounded m-2 text-center px-2 py-1' placeholder='your name' name="" id="" readOnly/>
+              <input value={user?.name || "user"} type="text" className='bg-input text-foreground rounded m-2 text-center px-2 py-1 outline-none' placeholder='your name' name="" id="" readOnly/>
             </div>
             <div className="monthlyIncome">
-              <input onChange={(e)=>setSalary(e.target.value)} value={salary} type="number" className='bg-zinc-200 outline-none rounded m-2 text-center px-2 py-1' placeholder='your monthlyIncome' name="" id="" />
+              <input onChange={(e)=>setSalary(e.target.value)} value={salary} type="number" className='bg-input text-foreground rounded m-2 text-center px-2 py-1 outline-none' placeholder='your monthlyIncome' name="" id="" />
             </div>
             <div className="updateInfo">
-              <button onClick={updateUserInfo} className='bg-green-600 m-2 px-5 py-1 rounded text-white font-medium'>Save</button>
+              <button onClick={updateUserInfo} className='bg-primary text-primary-foreground hover:bg-primary/90 m-2 px-5 py-1 rounded font-medium cursor-pointer'>Save</button>
             </div>
           </div>
         </div>

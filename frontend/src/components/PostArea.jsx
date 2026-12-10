@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
 import axios from 'axios';
 const PostArea = () => {
     const [title,setTitle] = useState();
@@ -12,8 +12,6 @@ const PostArea = () => {
     }
 
     const handleSubmit = async ()=>{
-        console.log(title)
-        console.log(content)
         const res = validateInput();
         if(!res) return;
         let token = JSON.parse(localStorage.getItem("Token"));
@@ -23,22 +21,20 @@ const PostArea = () => {
         },{headers: {
             Authorization: `Bearer ${token}`,
         }},)
-        .then((res)=>{
-        })
     }
   return (
-    <div className='flex xl:w-1/3 items-center flex-col gap-2 bg-zinc-200 p-10 rounded-xl'>
+    <div className='flex xl:w-1/3 items-center flex-col gap-2 bg-card text-card-foreground border border-border p-10 rounded-xl'>
         <div className='text-xl font-semibold'>
-            What's bugging you...
+            What&apos;s bugging you...
         </div>
         <div>
-            <input onChange={(e)=>setTitle(e.target.value)} className='bg-zinc-300 px-5 py-1 rounded outline-none' type="text" name="" id="" placeholder='your post title' />
+            <input onChange={(e)=>setTitle(e.target.value)} className='bg-input text-foreground placeholder:text-muted-foreground px-5 py-1 rounded outline-none' type="text" placeholder='your post title' />
         </div>
         <div>
-            <textarea onChange={(e)=>setContent(e.target.value)} className='bg-zinc-300 px-5 py-1 rounded resize-none outline-none' name="" id="" placeholder='ask your questions'></textarea>
+            <textarea onChange={(e)=>setContent(e.target.value)} className='bg-input text-foreground placeholder:text-muted-foreground px-5 py-1 rounded resize-none outline-none' placeholder='ask your questions'></textarea>
         </div>
         <div className="share">
-            <button onClick={handleSubmit} className='bg-green-600 cursor-pointer px-5 py-2 text-white font-bold rounded'>Share</button>
+            <button onClick={handleSubmit} className='bg-primary text-primary-foreground hover:bg-primary/90 cursor-pointer px-5 py-2 font-bold rounded'>Share</button>
         </div>
     </div>
   )

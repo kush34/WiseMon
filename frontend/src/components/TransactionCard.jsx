@@ -1,26 +1,31 @@
-import React from 'react'
-import { Clapperboard, Bus, Ambulance, Backpack } from "lucide-react";
+import PropTypes from "prop-types";
 
-
-
-const TransactionCard = ({props}) => {
-    
+const TransactionCard = ({ expense }) => {
   return (
-    <div className='flex justify-around'>
+    <div className='flex justify-around border-b border-border py-2'>
         <div className="title w-1/4 flex justify-center">
-            {props?.description || "Not found"}
+            {expense?.description || "Not found"}
         </div>
         <div className="category w-1/4 flex justify-center">
-            {props?.category || '-'}
+            {expense?.category || '-'}
         </div>
         <div className="amount w-1/4 flex justify-center">
-            {props?.amount || "-"}
+            {expense?.amount || "-"}
         </div>
-        <div className="hidden md:flex justify-center time w-1/4">
-            {props.createdAt}
+        <div className="hidden md:flex justify-center time w-1/4 text-muted-foreground">
+            {expense?.createdAt}
         </div>
     </div>
   )
 }
+
+TransactionCard.propTypes = {
+  expense: PropTypes.shape({
+    description: PropTypes.string,
+    category: PropTypes.string,
+    amount: PropTypes.number,
+    createdAt: PropTypes.string,
+  }),
+};
 
 export default TransactionCard

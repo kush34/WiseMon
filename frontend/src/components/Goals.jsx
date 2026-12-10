@@ -1,9 +1,8 @@
-import React from 'react'
 import BackBtn from './BackBtn'
 
 const Goals = () => {
   return (
-    <div>
+    <div className='bg-background text-foreground min-h-screen'>
         <div className='text-2xl font-medium p-5'>
           Goals
         </div>

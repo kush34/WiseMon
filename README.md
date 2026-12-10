@@ -73,6 +73,29 @@ To run WiseMon locally, follow these steps:
 
 The application should now be running locally.
 
+## Theming
+
+Colors are defined once as shadcn-style CSS variables in
+`frontend/src/index.css` (Tailwind v4 `@theme inline` tokens). Components use
+semantic utilities such as `bg-background`, `bg-card`, `text-foreground`,
+`text-muted-foreground`, `border-border` and `bg-primary` instead of raw
+palette classes like `bg-zinc-900` or `text-white`.
+
+- Light values live on `:root`, dark overrides on `.dark`.
+- `frontend/src/components/theme-provider.jsx` persists the preference
+  (`light` / `dark` / `system`) in `localStorage.wisemon-theme` and toggles the
+  `.dark` class on `<html>`, following OS changes when set to `system`.
+- `frontend/src/components/theme-toggle.jsx` is the sun/moon switch used in the
+  navbar, sidebar, mobile navigation and auth screens.
+- `frontend/index.html` applies the saved theme before React mounts to avoid a
+  flash of the wrong color scheme.
+- Chart.js cannot read CSS variables, so `frontend/src/lib/theme-colors.js`
+  resolves the `--chart-*` tokens and re-renders charts when the theme changes.
+
+To add a color, define `--my-token` in both `:root` and `.dark`, expose it as
+`--color-my-token` inside `@theme inline`, then use `bg-my-token` /
+`text-my-token`.
+
 ## Usage
 
 1. **Register an Account**: Sign up with your email and create a secure password.
