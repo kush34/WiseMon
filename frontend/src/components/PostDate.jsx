@@ -1,4 +1,5 @@
 import { format } from 'date-fns';
+import PropTypes from "prop-types";
 
 const PostDate = ({ createdAt }) => {
   const formattedDate = format(new Date(createdAt), "dd MMM ''yy");
@@ -7,3 +8,7 @@ const PostDate = ({ createdAt }) => {
 };
 
 export default PostDate;
+
+PostDate.propTypes = {
+  createdAt: PropTypes.string,
+};

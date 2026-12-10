@@ -1,6 +1,5 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import BackBtn from "../components/BackBtn";
-import BlogDispComp from "../components/BlogDispComp";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
 const Blog = () => {
@@ -21,7 +20,6 @@ const Blog = () => {
         },
       })
       .then((res) => {
-        console.log(res);
         setBlogList(res.data);
       });
   };
@@ -30,11 +28,15 @@ const Blog = () => {
     fetchBlogs();
   }, []);
   return (
-    <div className="text-black flex flex-col">
+    <div className="bg-background text-foreground min-h-screen flex flex-col">
       <div className="blog-list flex flex-wrap gap-10 w-5/6 m-5">
         {blogList.map((item) => {
           return (
-              <div onClick={() => handleClick(item._id)} className="blog-card h-1/3 md:w-1/5 md:h-1/3 hover:scale-105 hover:ease-out">
+              <div
+                key={item._id}
+                onClick={() => handleClick(item._id)}
+                className="blog-card h-1/3 md:w-1/5 md:h-1/3 hover:scale-105 hover:ease-out cursor-pointer"
+              >
                 <div className="blogimages">
                   <img
                     className="rounded-xl"
@@ -47,7 +49,7 @@ const Blog = () => {
                 <div className="blog-title text-2xl font-semibold py-2">
                   {item?.title?.slice(0, 15) || "NoTitle"}
                 </div>
-                <div className="blog-description">
+                <div className="blog-description text-muted-foreground">
                   {item.BlogContent.slice(0, 30)}
                 </div>
               </div>

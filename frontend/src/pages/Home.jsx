@@ -1,25 +1,26 @@
-import React, { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import Sidebar from '../components/Sidebar'
 import Graph from '../components/Graph'
 import MenuTiles from '../components/MenuTiles'
 import TransactionList from '../components/TransactionList'
 import MobileNavigation from '../components/MobileNavigation'
 import axios from 'axios'
+import { useNavigate } from 'react-router-dom'
 
 
 const Home = () => {
+    const navigate = useNavigate();
     const [expenseData ,setExpenseData] = useState([]);
     const getExpenseData = async ()=>{
         let token = JSON.parse(localStorage.getItem("Token"));
         if(!token){
             navigate('/')
         }
-        axios.get(`${import.meta.env.VITE_URL}/expense/getExpenseData`, 
+        axios.get(`${import.meta.env.VITE_URL}/expense/getExpenseData`,
           {headers: {
           Authorization: `Bearer ${token}`,
           }})
         .then((res)=>{
-          console.log(res);
           setExpenseData(res.data)
         })
     }
@@ -27,11 +28,11 @@ const Home = () => {
         getExpenseData();
     },[])
   return (
-    <div className='flex flex-col md:flex-row bg-zinc-300'>
+    <div className='flex flex-col md:flex-row bg-background text-foreground'>
         <div className='hidden md:inline w-1/6 h-screen'>
             <Sidebar/>
         </div>
-        <div className="main bg-zinc-300 w-full md:w-5/6 h-screen">
+        <div className="main bg-background w-full md:w-5/6 h-screen">
             <div className="graph h-3/6 w-full">
                 <Graph expenseData={expenseData}/>
             </div>
@@ -45,7 +46,7 @@ const Home = () => {
                 <MobileNavigation/>
             </div>
         </div>
-    </div>  
+    </div>
 
   )
 }

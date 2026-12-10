@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import BackBtn from '../components/BackBtn';
 import PostCard from '../components/PostCard';
 import PostArea from '../components/PostArea';
@@ -19,7 +19,7 @@ const Communities = () => {
     fetchPosts();
   },[])
   return (
-    <div>
+    <div className='bg-background text-foreground min-h-screen'>
       <div className='flex justify-between'>
         <div className='text-2xl font-medium p-5'>
           Communities
@@ -28,13 +28,13 @@ const Communities = () => {
           <BackBtn/>
         </div>
       </div>
-      <div className='w-ful flex flex-col justify-center items-center'>
+      <div className='w-full flex flex-col justify-center items-center'>
         <PostArea/>
       </div>
       <div className="post-list flex justify-center items-center flex-col gap-5 h-full md:w-full p-5">
         {PostList?.map((post)=>{
           return(
-            <PostCard post={post}/>
+            <PostCard key={post._id} post={post}/>
           )
         })}
       </div>

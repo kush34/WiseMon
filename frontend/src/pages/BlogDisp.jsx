@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import axios from 'axios'
 import BackBtn from '../components/BackBtn'
 import { useParams } from 'react-router-dom'
@@ -17,12 +17,11 @@ const BlogDisp = () => {
         setBlogInfo(res.data)
      })
     }
-    console.log(id.id)
     useEffect(()=>{
         fetchBlogContent();
     },[])
   return (
-    <div className='h-screen'>
+    <div className='bg-background text-foreground h-screen'>
         <div className="blog-image flex w-full justify-center">
             <img className='h-100 w-4/5' src={blogInfo?.image ? blogInfo?.image :   "https://placehold.co/1600x200"} alt="" />
         </div>

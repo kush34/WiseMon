@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import axios from 'axios';
 import PieChart from '../components/PieChart';
@@ -13,12 +13,11 @@ const Budget = () => {
         if(!token){
             navigate('/')
         }
-        axios.get(`${import.meta.env.VITE_URL}/expense/getExpenseData`, 
+        axios.get(`${import.meta.env.VITE_URL}/expense/getExpenseData`,
           {headers: {
           Authorization: `Bearer ${token}`,
           }})
         .then((res)=>{
-          console.log(res);
           setExpenseData(res.data)
         })
     }
@@ -27,19 +26,18 @@ const Budget = () => {
         if(!token){
             navigate('/')
         }
-        axios.get(`${import.meta.env.VITE_URL}/user/userInfo`, 
+        axios.get(`${import.meta.env.VITE_URL}/user/userInfo`,
           {headers: {
           Authorization: `Bearer ${token}`,
           }})
         .then((res)=>{
-          console.log(res);
           SetUserInfo(res.data)
         })
 
     }
     const calculation = ()=>{
         if(!expenseData || !userInfo) return;
-        let Lspend=0,Lsavings = 0,Linvestment=0;
+        let Lspend=0,Lsavings = 0;
         expenseData.map((item)=>{
             Lspend += item.amount;
         })
@@ -54,13 +52,13 @@ const Budget = () => {
     useEffect(() => {
         calculation();
     },[expenseData])
-    
+
   return (
-    <div className='bg-zinc-300 w-full h-screen flex'>
+    <div className='bg-background text-foreground w-full h-screen flex'>
         <div className="graph w-1/2 h-screen flex justify-center items-center ">
             <PieChart Data={expenseData}/>
         </div>
-        <div className="flex flex-col justify-center items-center conclusion w-1/2 h-screen bg-white text-2xl font-medium">
+        <div className="flex flex-col justify-center items-center conclusion w-1/2 h-screen bg-card text-card-foreground border-l border-border text-2xl font-medium">
             <div className="title text-4xl font-bold m-5">Your Budget</div>
             <div className="totalSalary m-5">
                 Total Salary:{userInfo?.salary || "error"}
@@ -72,7 +70,7 @@ const Budget = () => {
                 Monthly Savings:{savings}
             </div>
             <div className="btn m-5 ">
-                <button onClick={()=>navigate('/home')} className='cursor-pointer bg-black px-5 py-2 rounded text-white'>Back</button>
+                <button onClick={()=>navigate('/home')} className='cursor-pointer bg-primary text-primary-foreground hover:bg-primary/90 px-5 py-2 rounded'>Back</button>
             </div>
         </div>
     </div>
