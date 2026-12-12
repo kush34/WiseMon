@@ -57,7 +57,11 @@ To run WiseMon locally, follow these steps:
 
 
 5. **Set Up Environment Variables**:
-   - Create a `.env` file in both the `backend` and `frontend` directories.
+   - Copy the sample files and fill in your own values:
+     ```bash
+     cp backend/.env.sample backend/.env
+     cp frontend/.env.sample frontend/.env
+     ```
 
 6. **Start the Development Servers**:
    - **Backend**:
